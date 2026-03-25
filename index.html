@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sorrisos Premium - Clínica Odontológica de Luxo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            color: #1F2937;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .text-champagne { color: #F7E7CE; }
+        .text-rose-gold { color: #E5B3A1; }
+        .bg-champagne { background-color: #F7E7CE; }
+        .bg-rose-gold { background-color: #E5B3A1; }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Smooth Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(229, 179, 161, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(229, 179, 161, 0.6);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        /* Button Glow */
+        .btn-glow:hover {
+            box-shadow: 0 0 30px rgba(229, 179, 161, 0.8);
+            transform: scale(1.05);
+        }
+        
+        /* Testimonial Slider */
+        .testimonial-slider {
+            display: flex;
+            transition: transform 0.3s ease;
+        }
+        
+        .testimonial-card {
+            min-width: 100%;
+        }
+        
+        /* Navbar Scroll Effect */
+        .navbar-scroll {
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-scroll.scrolled {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Before/After Card */
+        .ba-card {
+            border: 2px solid #E5B3A1;
+            transition: all 0.3s ease;
+        }
+        
+        .ba-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(229, 179, 161, 0.2);
+        }
+        
+        /* Smooth Counter Animation */
+        .counter {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #E5B3A1;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar-scroll fixed top-0 w-full z-50 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-gold to-champagne flex items-center justify-center text-white font-bold">
+                    DS
+                </div>
+                <span class="font-montserrat font-700 text-xl text-gray-900">Sorrisos Premium</span>
+            </div>
+            
+            <!-- Menu Links -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#inicio" class="text-gray-700 hover:text-rose-gold transition">Início</a>
+                <a href="#especialidades" class="text-gray-700 hover:text-rose-gold transition">Especialidades</a>
+                <a href="#sobre" class="text-gray-700 hover:text-rose-gold transition">Sobre Mim</a>
+                <a href="#resultados" class="text-gray-700 hover:text-rose-gold transition">Resultados</a>
+                <a href="#contato" class="text-gray-700 hover:text-rose-gold transition">Contato</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden" id="mobile-menu-btn">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- HERO SECTION -->
+    <section id="inicio" class="pt-32 pb-20 px-6 md:px-0">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <!-- Text Content -->
+            <div class="animate-fade-in-up">
+                <h1 class="text-5xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
+                    Sorrisos que Tranformam <span class="bg-gradient-to-r from-rose-gold to-champagne bg-clip-text text-transparent">transformam vidas</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    Bem-vindo ao atendimento humanizado e de excelência. Com mais de 15 anos de experiência, transformamos não apenas sorrisos, mas também autoestima e qualidade de vida.
+                </p>
+                
+                <!-- CTA Button -->
+                <a href="https://wa.me/5511999999999" target="_blank" class="inline-flex items-center space-x-2 btn-glow px-8 py-4 bg-gradient-to-r from-rose-gold to-rose-500 text-white font-700 rounded-full transition duration-300">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.935 1.206c-1.516.78-2.924 1.831-4.056 3.07-.877.924-1.632 1.978-2.238 3.129-.608 1.158-.998 2.407-1.14 3.698-.195 1.902.118 3.87.884 5.655l.64 1.423-2.712 9.918c-.137.5.131 1.024.634 1.159.192.052.389.052.581 0l9.918-2.712 1.423.64c1.785.766 3.753 1.08 5.655.883 1.29-.143 2.54-.532 3.698-1.14 1.151-.606 2.205-1.361 3.129-2.238 1.239-1.132 2.29-2.54 3.07-4.056a9.87 9.87 0 001.206-4.935z"/></svg>
+                    <span>Agendar Consulta</span>
+                </a>
+            </div>
+            
+            <!-- Floating Card with Image -->
+            <div class="relative h-96 md:h-full animate-float stagger-1">
+                <div class="glass absolute inset-0 rounded-3xl overflow-hidden animate-glow">
+                    <!-- Foto da Dentista - Hero -->
+                    <img src="IMAGE/female-dentist-with-dentistry-tools-isolated.jpg" alt="Dra. Profissional" class="w-full h-full object-cover">
+                    
+                    <!-- Badge Overlay -->
+                    <div class="absolute bottom-6 left-6 glass px-6 py-3 rounded-full">
+                        <p class="font-semibold text-gray-800">Especialista Certificado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ESPECIALIDADES SECTION -->
+    <section id="especialidades" class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <p class="text-rose-gold font-semibold text-lg mb-2">EXCELÊNCIA</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Nossas Especialidades
+                </h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    Soluções odontológicas completas com as tecnologias mais avançadas
+                </p>
+            </div>
+            
+            <!-- Grid de Especialidades -->
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Card 1: Lentes de Contato -->
+                <div class="glass p-8 rounded-2xl text-center animate-fade-in-up stagger-1">
+                    <div class="mb-6 flex justify-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-rose-gold to-champagne rounded-2xl flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Facetas em Porcelana</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Transformação estética com facetas de alta precisão. Sorrisos personalizados que combinam com sua harmonia facial.
+                    </p>
+                </div>
+                
+                <!-- Card 2: Implantes -->
+                <div class="glass p-8 rounded-2xl text-center animate-fade-in-up stagger-2">
+                    <div class="mb-6 flex justify-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-rose-gold to-champagne rounded-2xl flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"></path><path d="M12 6v12M6 12h12"></path></svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Implantes Dentários</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Tecnologia de ponta para reabilitação oral com implantes osseointegrados de última geração.
+                    </p>
+                </div>
+                
+                <!-- Card 3: Harmonização Orofacial -->
+                <div class="glass p-8 rounded-2xl text-center animate-fade-in-up stagger-3">
+                    <div class="mb-6 flex justify-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-rose-gold to-champagne rounded-2xl flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Harmonização Facial</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Design do sorriso integrado com análise estética completa para máxima harmonia facial.
+                    </p>
+                </div>
+                
+                <!-- Card 4: Clareamento Laser -->
+                <div class="glass p-8 rounded-2xl text-center animate-fade-in-up stagger-4">
+                    <div class="mb-6 flex justify-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-rose-gold to-champagne rounded-2xl flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M6 6l12 12M6 18L18 6"></path></svg>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-900">Clareamento Laser</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Branqueamento profissional com laser de última geração. Resultados visíveis em uma sessão.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ABOUT ME SECTION -->
+    <section id="sobre" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <!-- Image -->
+            <div class="order-2 md:order-1 animate-fade-in-up stagger-1">
+                <div class="rounded-2xl overflow-hidden shadow-2xl">
+                    <!-- Foto da Dentista - Seção Sobre -->
+                    <img src="IMAGE/female-dentist-with-dentistry-tools-isolated.jpg" alt="Dra. Perfil Profissional" class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <!-- Text Content -->
+            <div class="order-1 md:order-2 animate-fade-in-up stagger-2">
+                <p class="text-rose-gold font-semibold text-lg mb-2">SOBRE MIM</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Excelência em Saúde Bucal
+                </h2>
+                
+                <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                    Formado pela Universidade de São Paulo com especialização em Implantodontia e Estética Orofacial, acumulo 15+ anos de experiência clínica em atendimento de alto padrão. Minha missão é proporcionar não apenas sorrisos bonitos, mas transformações que impactam na autoestima e qualidade de vida.
+                </p>
+                
+                <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                    Sou membro ativo da Academia Brasileira de Odontologia Estética e continuamente me aperfeiçoo com cursos internacionais. Cada paciente recebe um plano de tratamento personalizado, considerando suas necessidades únicas e expectativas.
+                </p>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 mb-8">
+                    <div>
+                        <p class="counter">15+</p>
+                        <p class="text-gray-600">Anos de Experiência</p>
+                    </div>
+                    <div>
+                        <p class="counter">5000+</p>
+                        <p class="text-gray-600">Pacientes Felizes</p>
+                    </div>
+                    <div>
+                        <p class="counter">100%</p>
+                        <p class="text-gray-600">Satisfação</p>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/5511999999999" target="_blank" class="inline-flex items-center space-x-2 btn-glow px-8 py-4 bg-gradient-to-r from-rose-gold to-rose-500 text-white font-700 rounded-full transition duration-300">
+                    <span>Conhecer Meu Trabalho</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- TRANSFORMAÇÕES (BEFORE/AFTER) SECTION -->
+    <section id="resultados" class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <p class="text-rose-gold font-semibold text-lg mb-2">RESULTADOS</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Transformações Reais
+                </h2>
+                <p class="text-gray-600 text-lg">
+                    Veja os resultados alcançados com dedicação e excelência técnica
+                </p>
+            </div>
+            
+            <!-- Before/After Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Case 1: Facetas -->
+                <div class="ba-card rounded-2xl overflow-hidden bg-white">
+                    <div class="h-80 overflow-hidden">
+                        <!-- Facetas em Porcelana -->
+                        <img src="IMAGE/facetasemporcelana.jpg" alt="Facetas em Porcelana - Antes e Depois" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <p class="text-gray-600 text-sm">Facetas em porcelana com transformação estética completa do sorriso</p>
+                    </div>
+                </div>
+                
+                <!-- Case 2: Harmonização Orofacial -->
+                <div class="ba-card rounded-2xl overflow-hidden bg-white">
+                    <div class="h-80 overflow-hidden">
+                        <!-- Harmonização Antes/Depois -->
+                        <img src="IMAGE/harmonizacao-antes-depois.jpg" alt="Harmonização Orofacial - Antes e Depois" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <p class="text-gray-600 text-sm">Harmonização orofacial com design de sorriso e rejuvenescimento facial</p>
+                    </div>
+                </div>
+                
+                <!-- Case 3: Clareamento Dental -->
+                <div class="ba-card rounded-2xl overflow-hidden bg-white">
+                    <div class="h-80 overflow-hidden">
+                        <!-- Clareamento Dental -->
+                        <img src="IMAGE/clareamentodental.jpg" alt="Clareamento Dental - Antes e Depois" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <p class="text-gray-600 text-sm">Clareamento laser profissional com whitening completo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- SOCIAL PROOF / TESTIMONIALS SECTION -->
+    <section class="py-20 px-6 bg-gradient-to-br from-champagne to-rose-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <p class="text-rose-gold font-semibold text-lg mb-2">O QUE DIZEM SOBRE MIM</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Vozes de Pacientes Satisfeitos
+                </h2>
+            </div>
+            
+            <!-- Testimonials Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass p-8 rounded-2xl animate-fade-in-up stagger-1">
+                    <div class="flex mb-4">
+                        <span class="text-rose-gold">★★★★★</span>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        "Transformou completamente meu sorriso. Dr. é extremamente profissional e atencioso. Recomendo de coração!"
+                    </p>
+                    <p class="font-semibold text-gray-900">— Marina Silva</p>
+                    <p class="text-gray-600 text-sm">Paciente desde 2020</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="glass p-8 rounded-2xl animate-fade-in-up stagger-2">
+                    <div class="flex mb-4">
+                        <span class="text-rose-gold">★★★★★</span>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        "Minha autoestima voltou 100%. O resultado superou minhas expectativas. Excelente atendimento do começo ao fim."
+                    </p>
+                    <p class="font-semibold text-gray-900">— Carlos Mendes</p>
+                    <p class="text-gray-600 text-sm">Paciente desde 2019</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="glass p-8 rounded-2xl animate-fade-in-up stagger-3">
+                    <div class="flex mb-4">
+                        <span class="text-rose-gold">★★★★★</span>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        "Tecnologia de ponta com humanidade. Dr sabe ouvir seus pacientes e executa com precisão. Voltaria 1000x!"
+                    </p>
+                    <p class="font-semibold text-gray-900">— Beatriz Santos</p>
+                    <p class="text-gray-600 text-sm">Paciente desde 2021</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA FINAL SECTION -->
+    <section id="contato" class="py-32 px-6 bg-white">
+        <div class="max-w-4xl mx-auto text-center animate-fade-in-up">
+            <h2 class="text-5xl md:text-6xl font-bold text-gray-900 mb-8">
+                Transforme Seu Sorriso Hoje
+            </h2>
+            <p class="text-2xl text-gray-600 mb-12 leading-relaxed">
+                Agende sua consulta e descubra como podemos transformar seu sorriso com atendimento humanizado e de excelência.
+            </p>
+            
+            <!-- WhatsApp CTA Button -->
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <a href="https://wa.me/5512997105804" target="_blank" class="btn-glow flex items-center space-x-3 px-10 py-5 bg-gradient-to-r from-green-400 to-green-500 text-white font-800 rounded-full text-lg transition duration-300 shadow-lg">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.935 1.206c-1.516.78-2.924 1.831-4.056 3.07-.877.924-1.632 1.978-2.238 3.129-.608 1.158-.998 2.407-1.14 3.698-.195 1.902.118 3.87.884 5.655l.64 1.423-2.712 9.918c-.137.5.131 1.024.634 1.159.192.052.389.052.581 0l9.918-2.712 1.423.64c1.785.766 3.753 1.08 5.655.883 1.29-.143 2.54-.532 3.698-1.14 1.151-.606 2.205-1.361 3.129-2.238 1.239-1.132 2.29-2.54 3.07-4.056a9.87 9.87 0 001.206-4.935z"/></svg>
+                    <span>Contatar via WhatsApp</span>
+                </a>
+                <button class="px-10 py-5 border-2 border-gray-900 text-gray-900 font-700 rounded-full hover:bg-gray-50 transition text-lg">
+                    Ligar Agora
+                </button>
+            </div>
+            
+            <!-- Additional Info -->
+            <div class="mt-16 grid md:grid-cols-3 gap-8 pt-16 border-t border-gray-200">
+                <div>
+                    <p class="text-gray-600 mb-2">Horário de Atendimento</p>
+                    <p class="font-semibold text-gray-900">Seg-Sex: 08h-20h</p>
+                    <p class="font-semibold text-gray-900">Sab: 09h-14h</p>
+                </div>
+                <div>
+                    <p class="text-gray-600 mb-2">Localidade</p>
+                    <p class="font-semibold text-gray-900">Jacareí, SP</p>
+                    <p class="font-semibold text-gray-900">Brasil</p>
+                </div>
+                <div>
+                    <p class="text-gray-600 mb-2">Atendimento Premium</p>
+                    <p class="font-semibold text-gray-900">Agende sua consulta</p>
+                    <p class="font-semibold text-rose-gold">(12) 99999-9999</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-white py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-rose-gold to-champagne flex items-center justify-center text-gray-900 font-bold text-sm">
+                            DS
+                        </div>
+                        <span class="font-bold">Sorrisos Premium</span>
+                    </div>
+                    <p class="text-gray-400">Transformando sorrisos, transformando vidas.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#inicio" class="hover:text-rose-gold transition">Início</a></li>
+                        <li><a href="#especialidades" class="hover:text-rose-gold transition">Especialidades</a></li>
+                        <li><a href="#sobre" class="hover:text-rose-gold transition">Sobre</a></li>
+                        <li><a href="#resultados" class="hover:text-rose-gold transition">Resultados</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Serviços</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#especialidades" class="hover:text-rose-gold transition">Implantes</a></li>
+                        <li><a href="#especialidades" class="hover:text-rose-gold transition">Facetas</a></li>
+                        <li><a href="#especialidades" class="hover:text-rose-gold transition">Clareamento</a></li>
+                        <li><a href="#especialidades" class="hover:text-rose-gold transition">Harmonização</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contato</h4>
+                    <p class="text-gray-400 mb-2">(11) 99999-9999</p>
+                    <p class="text-gray-400">contato@sorrisospremiun.com.br</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm">
+                <p>&copy; 2026 NextUP. Todos os direitos reservados.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-rose-gold transition">Privacidade</a>
+                    <a href="#" class="hover:text-rose-gold transition">Termos</a>
+                    <a href="#" class="hover:text-rose-gold transition">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- SCRIPTS -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Navbar Scroll Effect
+        const navbar = document.querySelector('.navbar-scroll');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        mobileMenuBtn?.addEventListener('click', () => {
+            console.log('Mobile menu clicked');
+        });
+        
+        // Intersection Observer para Fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const counterObserverOptions = {
+            threshold: 0.5
+        };
+        
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.innerText);
+                    const increment = target / 30;
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current) + (counter.innerText.includes('+') ? '+' : counter.innerText.includes('%') ? '%' : '');
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.innerText = counter.dataset.original;
+                        }
+                    };
+                    
+                    counter.dataset.original = counter.innerText;
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        }, counterObserverOptions);
+        
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+        
+        // Smooth link scrolling (js enhance)
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
